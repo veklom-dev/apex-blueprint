@@ -1,8 +1,7 @@
 name: Deploy Abide Node to Server 2
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch: # Manual-only: legacy Hetzner deploy awaits migration to Cloudflare Pages & secret rotation (OPEN_HUMAN_GATE)
 
 jobs:
   deploy:
