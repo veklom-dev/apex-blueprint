@@ -1,0 +1,99 @@
+﻿schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  manifest_type: "corporate-product"
+  visibility: "public"
+  validation_status: "PENDING"
+  last_reviewed: "2026-12-28"
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "CA"
+  province: "ON"
+  governing_statute: "Canada Business Corporations Act"
+  incorporation:
+    status: "REPORTED"
+    corporation_number: "1846466-9"
+    verification_status: "PENDING"
+    evidence_reference: "CBCA-18464669"
+  website: "https://veklom.com"
+  tagline: "Where Cloud Meets Its Private Side."
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-APEX-001"
+  name: "Apex Blueprint by Veklom"
+  slug: "apex-blueprint"
+  division: "Sovereign Planning & Dual-Plane Compilers"
+  category: "Spatial Blueprint Command Studio"
+  summary: "Turns messy notes into build-ready human plans and deterministic Plan IR specs."
+  version: "1.0.0"
+  development_status: "IMPLEMENTED"
+  commercial_status: "PREVIEW"
+  canonical_url: "https://apex.veklom.com/"
+  documentation_url: "https://apex.veklom.com/"
+
+repository:
+  id: "VKLM-REPO-APEX-001"
+  name: "apex-blueprint-abide2"
+  classification: "SOURCE"
+  visibility: "PUBLIC"
+  implementation_access: "RESTRICTED"
+  source_code_included: true
+  binaries_included: false
+  default_branch: "main"
+
+capabilities:
+  entries:
+    - id: "VKLM-CAP-001"
+      name: "Spatial Blueprint Studio UI"
+      status: "VERIFIED"
+      evidence_ids: ["VKLM-EVD-APEX-200"]
+      last_verified: "2026-12-28"
+    - id: "VKLM-CAP-002"
+      name: "Pure SEKED v4.02 Math Compiler"
+      status: "IMPLEMENTED"
+      evidence_ids: []
+      last_verified: null
+    - id: "VKLM-CAP-003"
+      name: "Strict Plan IR Zod Validation"
+      status: "IMPLEMENTED"
+      evidence_ids: []
+      last_verified: null
+
+verification:
+  overall_status: "PENDING"
+  evidence:
+    - id: "VKLM-EVD-APEX-200"
+      claim_id: "VKLM-CAP-001"
+      status: "VERIFIED"
+      evidence_type: "LIVE_HTTP_PROBE"
+      artifact_url: "https://apex.veklom.com/"
+      independent_verification: false
+
+governance:
+  corporate_standard: "VGS-004"
+  compliance_level: "DRAFT"
+  approvals:
+    technical: "PENDING"
+    security: "PENDING"
+    legal: "PENDING"
+    corporate: "PENDING"
+
+legal:
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+  legal_advice_provided: false
+  copyright:
+    year: 2026
+    verified_rights_holder: null
+    notice: "Copyright ownership pending verification."
+  applicable_license: "LICENSE"
+  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
+
+manifest:
+  version: "1.0.0-draft"
+  approved_for_publication: false

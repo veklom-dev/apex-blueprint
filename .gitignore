@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+.veklom-artifacts/
+.env
+.env.local
+*-db.json
+*-db-store.json
+pgl-persistent-ledger.json
+checkpoints_db.json
