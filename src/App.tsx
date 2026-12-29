@@ -41,6 +41,13 @@ import {
   reprojectBlueprintToTargetStack,
   type CanonicalTargetStack,
 } from "./core/reprojectBlueprintStack";
+import { ApexEcosystemLanding } from "./components/ApexEcosystemLanding";
+
+function isLocalRuntimeOrigin(): boolean {
+  if (typeof window === "undefined") return false;
+  const h = window.location.hostname;
+  return h === "localhost" || h === "127.0.0.1" || h === "::1";
+}
 
 type TargetStackOptionId = "auto" | CanonicalTargetStack;
 
@@ -197,7 +204,7 @@ function triggerTextFileDownload(filename: string, content: string) {
   URL.revokeObjectURL(url);
 }
 
-export default function App() {
+export function ApexStudioWorkspace({ onBackToEcosystem }: { onBackToEcosystem?: () => void }) {
   const [view, setView] = useState<"input" | "output">("input");
 
   const [notes, setNotes] = useState("");
@@ -260,6 +267,7 @@ export default function App() {
   };
 
   const refreshTrialStatus = async () => {
+    if (!isLocalRuntimeOrigin()) return;
     try {
       const clientId = getOrCreateClientId();
       const passToken = getStoredX402Pass();
@@ -741,15 +749,26 @@ export default function App() {
       {/* Clean Top Bar: Apex Blueprint by Veklom */}
       <header className="sticky top-0 z-50 h-16 bg-[#07080B]/95 backdrop-blur border-b border-white/10 print:hidden">
         <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-8">
-          <button
-            type="button"
-            onClick={() => setView("input")}
-            className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
-          >
-            <span className="font-display text-lg font-extrabold tracking-tight text-white">
-              Apex <span className="text-[#00F0FF]">Blueprint</span>
-            </span>
-          </button>
+          <div className="flex items-center gap-3">
+            {onBackToEcosystem && (
+              <button
+                type="button"
+                onClick={onBackToEcosystem}
+                className="px-3 py-1.5 border border-[#1E3345] bg-[#0E1721] hover:border-[#22D3EE] text-[#22D3EE] text-xs font-mono cursor-pointer"
+              >
+                ← Ecosystem
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setView("input")}
+              className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+            >
+              <span className="font-display text-lg font-extrabold tracking-tight text-white">
+                Apex <span className="text-[#00F0FF]">Blueprint</span>
+              </span>
+            </button>
+          </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {view === "output" ? (
@@ -1096,4 +1115,12 @@ export default function App() {
       </main>
     </div>
   );
+}
+
+export default function App() {
+  const [showStudio, setShowStudio] = useState(false);
+  if (showStudio) {
+    return <ApexStudioWorkspace onBackToEcosystem={() => setShowStudio(false)} />;
+  }
+  return <ApexEcosystemLanding onOpenStudio={() => setShowStudio(true)} />;
 }
