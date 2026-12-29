@@ -33,7 +33,7 @@
 
 Corporate identity verification:
 - **Legal name:** Veklom Inc.
-- **Incorporation number:** CBCA `18464669` · CRA BN `731336178 RC0001`
+- **Incorporation number:** CBCA `18464669`
 - **Corporate record reference:** Corporations Canada Federal Search (`corpId=18464669`)
 
 > Corporate identity does not establish ownership of every asset contained in this repository.
